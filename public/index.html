@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login and Signup</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <!-- Signed-out view -->
+    <section id="authView">
+      <h1 id="title">Log in</h1>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tabLogin" class="on" aria-selected="true">Log in</button>
+        <button role="tab" id="tabSignup" aria-selected="false">Create account</button>
+      </div>
+
+      <form id="authForm" novalidate>
+        <div id="nameRow" hidden>
+          <label for="name">Name</label>
+          <input id="name" type="text" autocomplete="name" />
+        </div>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" />
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" />
+        <p class="hint" id="pwHint" hidden>Use at least 8 characters.</p>
+        <p class="msg" id="msg" role="alert"></p>
+        <button class="primary" id="submitBtn" type="submit">Log in</button>
+      </form>
+    </section>
+
+    <!-- Signed-in view (protected data from /api/me) -->
+    <section id="homeView" hidden>
+      <h1>Welcome, <span id="userName"></span></h1>
+      <p>You are logged in as <strong id="userEmail"></strong>.</p>
+      <p class="hint">Member since <span id="userSince"></span>. Your session expires one hour after login.</p>
+      <button class="primary" id="logoutBtn">Log out</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
